@@ -1,4 +1,8 @@
-# Python
+# ===============================
+# MoePathia Project Git Ignore File
+# ===============================
+
+# Python Core
 __pycache__/
 *.py[cod]
 *$py.class
@@ -23,10 +27,14 @@ share/python-wheels/
 *.egg
 MANIFEST
 
-# PyTorch
+# PyTorch and Deep Learning
 *.pth
 *.pt
 *.ckpt
+*.pkl
+*.pickle
+*.h5
+*.hdf5
 lightning_logs/
 
 # Jupyter Notebook
@@ -36,23 +44,12 @@ lightning_logs/
 profile_default/
 ipython_config.py
 
-# pyenv
+# Package Management
 .python-version
-
-# pipenv
 Pipfile.lock
-
-# PEP 582
 __pypackages__/
 
-# Celery stuff
-celerybeat-schedule
-celerybeat.pid
-
-# SageMath parsed files
-*.sage.py
-
-# Environments
+# Environment Variables
 .env
 .venv
 env/
@@ -61,46 +58,106 @@ ENV/
 env.bak/
 venv.bak/
 
-# Spyder project settings
+# IDE and Editors
+.vscode/
+.idea/
 .spyderproject
 .spyproject
-
-# Rope project settings
 .ropeproject
-
-# mkdocs documentation
-/site
-
-# mypy
+.pyre/
 .mypy_cache/
 .dmypy.json
 dmypy.json
+*.swp
+*.swo
+*~
 
-# Pyre type checker
-.pyre/
+# ===============================
+# MoePathia Specific
+# ===============================
 
-# Project specific
+# Models and Checkpoints
 models/
+checkpoints/
+best_xgbmm_ckpt/
+pretrained_models/
+*.ckpt
+
+# Training Logs and Monitoring
 logs/
 results/
 outputs/
-checkpoints/
+wandb/
+tensorboard_logs/
+mlruns/
+
+# Data Processing Files
+normalization_params*.json
+normalization_params*.pkl
+feature_importance*.csv
+*.xlsx
+doctor_preds_to_th.xlsx
+patient_predictions*.xlsx
+
+# Visualization Outputs
 *.png
 *.jpg
 *.jpeg
 *.gif
 *.bmp
 *.tiff
+*.svg
+*.pdf
+.figures/
+.plots/
+.shap_visualizations/
+.heatmap*/
+.tsne/
+.figs*/
+.ablation_visualization.py
+
+# Experiment Results
 .experiments/
 .comparison_probs/
-.best_xgbmm_ckpt/
-.normalization_params*.json
-.shap_visualizations/
 .external_validation_results/
+.validation_results/
+.scores/
+.test_auc_plotting.py
+.simple_auc_test.py
+.test_binary_classification.py
+.test_multimodal_auc_plotting.py
+.test_xgb*.py
+.scripts/test_*.py
+
+# Temporary Files
 .temp/
 .tmp*/
+.cache/
+.pytest_cache/
+.coverage
+htmlcov/
 
-# OS
+# Data Files (should be in external dataset directory)
+/data/
+/datasets/
+*.csv
+*.json
+*.jsonl
+*.parquet
+*.h5
+*.hdf5
+
+# Model and Analysis Artifacts
+models/xgb_*.json
+models/xgb_*.model
+tabular_feature_importance*.csv
+run_comparison_charts.py
+run_heatmap_*.py
+run_roc_img.py
+visualization/
+scripts/train_*.py
+
+# OS Specific
 .DS_Store
 .DS_Store?
 ._*
@@ -109,9 +166,30 @@ checkpoints/
 ehthumbs.db
 Thumbs.db
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
+# Documentation and Builds
+/site
+/docs/_build/
+*.tex
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+.method.tex
+
+# Special Files
+find_trained_models.py
+validate_external_dataset*.py
+covert.py
+ablation_visualization.py
+doctor_preds_to_th.xlsx
+
+# ===============================
+# Note: Keep these files in version control
+# ===============================
+# - Source code (*.py)
+# - Configuration files (*.yaml, *.json in configs/)
+# - Documentation (*.md, *.txt)
+# - Requirements files (requirements.txt)
+# - Setup scripts (setup_check.py)
+# - LICENSE
