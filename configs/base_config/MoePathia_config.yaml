@@ -1,0 +1,94 @@
+model:
+  target: model.classic_model.MoePathia.MoePathia
+  params:
+    num_classes: 2
+    input_dim: 46  # 使用46个特征，与xgb_classification.py一致
+    learning_rate: 0.0001
+    device_name: cuda 
+    hidden_layers: [256, 128, 64] 
+    xgb_feature_type: leaf
+    xgb_model_path: models/xgb_multimodal_46_1_model.json
+    clip_model_name: ResNet18
+    fusion_hidden_dim: 256       # 融合层隐藏维度
+    fusion_num_heads: 8          # 注意力头数
+    fusion_dropout: 0.3          # dropout率
+    feature_importance_file: /mnt/hdd1/wengtaohan/Dataset/tongue/feature_importance_th.csv
+
+data:
+  target: data.dataset_lightning_wrap.DataModuleFromConfig
+  params:
+    batch_size: 16  # 减小批次大小以适应多模态数据
+    wrap: true
+    train:
+      target: data.dataset_custom.tongue.xgbmm_tongue_multimodal_3_exclude_indices.MultiModalTongueDataset
+      params:
+        data_info_file: /mnt/hdd1/wengtaohan/Dataset/tongue/tongue_Iga_data/data_info.xlsx   #绝对路径
+        tongue_image_dir: /mnt/hdd1/wengtaohan/Dataset/tongue/tongue_Iga_data/region_images/
+        face_image_dir: /mnt/hdd1/wengtaohan/Dataset/tongue/tongue_Iga_data/face_images/
+        split: train
+        resize_size: 224
+        label_column: disease
+        id_column: ID
+        #exclude_indices : [798, 633, 502, 426, 178, 328, 554, 88, 591, 731]
+        exclude_indices : [798, 633, 502, 426, 178, 328, 554, 88, 591, 731,173, 389, 285, 547, 823, 302, 430, 266, 705, 514]
+        test_indices: [246, 705, 649, 673, 252, 312, 197 , 663, 731, 446, 820, 670, 718, 307, 499, 468, 425, 297, 831, 148, 477, 69, 798, 329, 214, 782, 163, 598, 168, 47, 294, 710, 817, 86, 226, 213, 317, 165, 474, 547, 701, 57, 638, 206, 643, 407, 349, 173, 223, 529, 123, 0, 240, 276, 790, 29, 30, 268, 570, 4, 591, 269, 321, 328, 369, 243, 88, 595, 514, 200, 664, 79, 167, 258, 228, 242, 389, 74, 385, 113, 799, 131, 234, 302, 149, 785, 35, 811, 754, 295, 340, 548, 84, 712, 31, 157, 562, 681, 3, 260, 187, 823, 150, 666, 285, 13, 147, 116, 826, 618, 633, 498, 639, 585, 691, 112, 365, 178, 2, 135, 612, 827, 750, 707, 748, 534, 266, 697, 604, 110, 38, 392, 45, 494, 621, 582, 502, 61, 660, 751, 114, 734, 704, 430, 626, 318, 54, 375, 51, 399, 426, 20, 493, 224, 421, 464, 142, 432, 470, 429, 757, 590, 83, 672, 447, 774, 554, 144]
+        missing_value_strategy: fill_minus_one  # 使用与xgb_classification.py相同的策略
+        normalization_file: normalization_params_multimodal.json  # 使用多模态归一化文件
+        save_normalization: true
+        return_type: multimodal
+    validation:
+      target: data.dataset_custom.tongue.xgbmm_tongue_multimodal_3_exclude_indices.MultiModalTongueDataset
+      params:
+        data_info_file: /mnt/hdd1/wengtaohan/Dataset/tongue/tongue_Iga_data/data_info.xlsx   #绝对路径
+        tongue_image_dir: /mnt/hdd1/wengtaohan/Dataset/tongue/tongue_Iga_data/region_images/
+        face_image_dir: /mnt/hdd1/wengtaohan/Dataset/tongue/tongue_Iga_data/face_images/
+        split: test
+        resize_size: 224
+        label_column: disease
+        id_column: ID
+        #exclude_indices : [798, 633, 502, 426, 178, 328, 554, 88, 591, 731]
+        exclude_indices : [798, 633, 502, 426, 178, 328, 554, 88, 591, 731,173, 389, 285, 547, 823, 302, 430, 266, 705, 514]
+        test_indices: [246, 705, 649, 673, 252, 312, 197 , 663, 731, 446, 820, 670, 718, 307, 499, 468, 425, 297, 831, 148, 477, 69, 798, 329, 214, 782, 163, 598, 168, 47, 294, 710, 817, 86, 226, 213, 317, 165, 474, 547, 701, 57, 638, 206, 643, 407, 349, 173, 223, 529, 123, 0, 240, 276, 790, 29, 30, 268, 570, 4, 591, 269, 321, 328, 369, 243, 88, 595, 514, 200, 664, 79, 167, 258, 228, 242, 389, 74, 385, 113, 799, 131, 234, 302, 149, 785, 35, 811, 754, 295, 340, 548, 84, 712, 31, 157, 562, 681, 3, 260, 187, 823, 150, 666, 285, 13, 147, 116, 826, 618, 633, 498, 639, 585, 691, 112, 365, 178, 2, 135, 612, 827, 750, 707, 748, 534, 266, 697, 604, 110, 38, 392, 45, 494, 621, 582, 502, 61, 660, 751, 114, 734, 704, 430, 626, 318, 54, 375, 51, 399, 426, 20, 493, 224, 421, 464, 142, 432, 470, 429, 757, 590, 83, 672, 447, 774, 554, 144]
+        missing_value_strategy: fill_minus_one  # 使用与xgb_classification.py相同的策略  
+        normalization_file: normalization_params_multimodal.json  # 使用多模态归一化文件
+        save_normalization: false
+        return_type: multimodal
+    test:
+      target: data.dataset_custom.tongue.xgbmm_tongue_multimodal_3_exclude_indices.MultiModalTongueDataset
+      params:
+        data_info_file: /mnt/hdd1/wengtaohan/Dataset/tongue/tongue_Iga_validation/data_info.xlsx   #绝对路径
+        tongue_image_dir: /mnt/hdd1/wengtaohan/Dataset/tongue/tongue_Iga_validation/region_images/
+        face_image_dir: /mnt/hdd1/wengtaohan/Dataset/tongue/tongue_Iga_validation/face_images/
+        split: test
+        exclude_indices : [11,27,31,34,39,54,83,96,101,128,151,171,175,179,124,130,46,143,98,107]
+        resize_size: 224
+        label_column: disease
+        id_column: ID
+        missing_value_strategy: fill_minus_one
+        normalization_file: normalization_params_multimodal.json  # 使用多模态归一化文件
+        save_normalization: false
+        return_type: multimodal
+
+lightning:
+  trainer:
+    accelerator: gpu
+    devices: 1
+    max_epochs: 200
+    check_val_every_n_epoch: 1
+    log_every_n_steps: 10
+    enable_progress_bar: true
+    enable_model_summary: true
+    gradient_clip_val: 1.0
+  callbacks:
+    - target: pytorch_lightning.callbacks.EarlyStopping
+      params:
+        monitor: val_acc
+        mode: max
+        patience: 40  # 增加patience以适应多模态训练
+        verbose: true
+    - target: pytorch_lightning.callbacks.ModelCheckpoint
+      params:
+        monitor: val_acc
+        mode: max
+        save_top_k: 1
+        filename: 'best-xgb-multimodal-realmlp-{epoch:02d}-{val_acc:.2f}' 

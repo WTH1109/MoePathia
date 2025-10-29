@@ -1,0 +1,21 @@
+# Core requirements
+torch>=1.12.0
+torchvision>=0.13.0
+pytorch-lightning>=1.8.0
+torchmetrics>=0.10.0
+torch-geometric>=2.0.0
+numpy>=1.21.0
+pandas>=1.3.0
+scikit-learn>=1.1.0
+xgboost>=1.6.0
+matplotlib>=3.5.0
+seaborn>=0.11.0
+Pillow>=8.3.0
+tqdm>=4.64.0
+tensorboard>=2.8.0
+
+# Optional requirements for enhanced functionality
+# Uncomment the following lines as needed:
+# opencv-python>=4.5.0          # For image processing
+# shap>=0.41.0                  # For SHAP analysis and interpretability
+# clip-by-openai>=1.0           # For CLIP image encoding (alternative to ResNet)
